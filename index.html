@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>照明设计作品集</title>
+<style>
+/* ===== CSS Custom Properties ===== */
+:root {
+  --bg: #ffffff;
+  --bg-warm: #f9f9fb;
+  --text: #111111;
+  --text-secondary: #555555;
+  --text-tertiary: #888888;
+  --border: rgba(0,0,0,0.05);
+  --border-strong: rgba(0,0,0,0.08);
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 24px rgba(0,0,0,0.06);
+  --shadow-lg: 0 12px 48px rgba(0,0,0,0.08);
+  --shadow-xl: 0 24px 80px rgba(0,0,0,0.10);
+  --accent: #111111;
+  --accent-muted: #444444;
+  --section-num: #d0d0d5;
+  --overlay: rgba(255,255,255,0.72);
+  --transition: 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+  --transition-fast: 0.24s cubic-bezier(0.22, 0.61, 0.36, 1);
+  --transition-slow: 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+[data-theme="dark"] {
+  --bg: #0a0a0a;
+  --bg-warm: #161618;
+  --text: #ffffff;
+  --text-secondary: #a0a0a8;
+  --text-tertiary: #6a6a72;
+  --border: rgba(255,255,255,0.06);
+  --border-strong: rgba(255,255,255,0.10);
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.20);
+  --shadow-md: 0 4px 24px rgba(0,0,0,0.30);
+  --shadow-lg: 0 12px 48px rgba(0,0,0,0.40);
+  --shadow-xl: 0 24px 80px rgba(0,0,0,0.50);
+  --accent: #ffffff;
+  --accent-muted: #cccccc;
+  --section-num: #3a3a40;
+  --overlay: rgba(10,10,10,0.72);
+}
+
+/* ===== Reset & Base ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.75;
+  transition: background var(--transition), color var(--transition);
+  overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+
+/* ===== Typography ===== */
+h1 { font-size: clamp(2.6rem, 5.5vw, 5rem); font-weight: 300; letter-spacing: -0.03em; line-height: 1.1; }
+h2 { font-size: clamp(1.4rem, 2.5vw, 1.8rem); font-weight: 400; letter-spacing: 0.04em; }
+h3 { font-size: 1.05rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; }
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+}
+.section-number {
+  font-size: 6rem;
+  font-weight: 200;
+  letter-spacing: -0.04em;
+  color: var(--section-num);
+  line-height: 1;
+  transition: color var(--transition);
+}
+
+/* ===== Layout ===== */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 clamp(2rem, 6vw, 5rem);
+}
+
+.section {
+  padding: clamp(6rem, 12vw, 12rem) 0;
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  gap: 2rem;
+  margin-bottom: clamp(4rem, 8vw, 8rem);
+}
+
+.section-header .section-number {
+  flex-shrink: 0;
+}
+
+.section-header-content h3 {
+  margin-bottom: 0.5rem;
+}
+
+.section-header-content p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  max-width: 28rem;
+}
+
+/* ===== Nav ===== */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 1.5rem 0;
+  background: var(--overlay);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid transparent;
+  transition: all var(--transition-fast);
+}
+
+.nav.scrolled {
+  border-bottom-color: var(--border);
+  padding: 0.9rem 0;
+}
+
+.nav-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 clamp(2rem, 6vw, 5rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  transition: color var(--transition-fast);
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--text);
+  transition: width var(--transition-fast);
+}
+
+.nav-links a:hover,
+.nav-links a.active { color: var(--text); }
+.nav-links a:hover::after,
+.nav-links a.active::after { width: 100%; }
+
+/* Theme Toggle */
+.theme-toggle {
+  background: none;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  color: var(--text-secondary);
+  transition: all var(--transition-fast);
+  margin-left: 0.5rem;
+}
+
+.theme-toggle:hover {
+  color: var(--text);
+  border-color: var(--text-tertiary);
+  transform: scale(1.05);
+}
+
+/* ===== Hero ===== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 4rem;
+}
+
+.hero-inner {
+  width: 100%;
+}
+
+.hero-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  margin-bottom: 2rem;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 100px;
+}
+
+.hero h1 {
+  margin-bottom: 1.5rem;
+  max-width: 16ch;
+}
+
+.hero-subtitle {
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  color: var(--text-secondary);
+  max-width: 36rem;
+  font-weight: 350;
+  margin-bottom: 3rem;
+}
+
+.hero-meta {
+  display: flex;
+  gap: 3rem;
+  color: var(--text-tertiary);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+}
+
+.hero-meta span { display: flex; flex-direction: column; gap: 0.2rem; }
+.hero-meta strong { color: var(--text); font-weight: 500; font-size: 0.85rem; }
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-tertiary);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  animation: float 2s ease-in-out infinite;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--border-strong), var(--border));
+}
+
+@keyframes float {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(6px); }
+}
+
+/* ===== Image Card ===== */
+.image-card {
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--bg-warm);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition);
+  cursor: default;
+}
+
+.image-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-xl);
+}
+
+.image-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.image-card:hover img {
+  transform: scale(1.015);
+}
+
+.image-card.portrait { aspect-ratio: 3/4; }
+.image-card.landscape { aspect-ratio: 16/10; }
+.image-card.square { aspect-ratio: 4/3; }
+
+.image-card-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 2rem 1.5rem;
+  background: linear-gradient(to top, rgba(0,0,0,0.3), transparent);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.image-card:hover .image-card-overlay { opacity: 1; }
+
+/* ===== Gallery Grid ===== */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 2rem;
+}
+
+.gallery-item { position: relative; }
+.gallery-item.col-4 { grid-column: span 4; }
+.gallery-item.col-6 { grid-column: span 6; }
+.gallery-item.col-8 { grid-column: span 8; }
+.gallery-item.col-12 { grid-column: span 12; }
+
+.gallery-caption {
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.04em;
+}
+
+.gallery-caption strong {
+  display: block;
+  color: var(--text);
+  font-weight: 500;
+  font-size: 0.9rem;
+  margin-bottom: 0.15rem;
+}
+
+/* ===== Mode Tabs ===== */
+.mode-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+}
+
+.mode-tab {
+  padding: 0.6rem 1.6rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 100px;
+  background: none;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-family: inherit;
+}
+
+.mode-tab:hover {
+  color: var(--text);
+  border-color: var(--text-tertiary);
+}
+
+.mode-tab.active {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+
+/* ===== Text Content Block ===== */
+.text-block {
+  max-width: 42rem;
+  padding: 3rem 0;
+}
+
+.text-block h3 {
+  font-size: 1.4rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  margin-bottom: 1.2rem;
+}
+
+.text-block p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.9;
+  margin-bottom: 1.2rem;
+}
+
+.text-block .tag {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  margin-bottom: 1rem;
+  padding: 0.25rem 0.8rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 100px;
+}
+
+/* ===== Split Layout ===== */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(3rem, 8vw, 8rem);
+  align-items: center;
+}
+
+.split-text {
+  padding: 3rem 0;
+}
+
+.split-text h3 {
+  font-size: 1.4rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  margin-bottom: 1.2rem;
+}
+
+.split-text p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.9;
+  margin-bottom: 1rem;
+}
+
+.split-text ul {
+  list-style: none;
+  margin-top: 1rem;
+}
+
+.split-text ul li {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  padding: 0.3rem 0;
+  padding-left: 1.2rem;
+  position: relative;
+}
+
+.split-text ul li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.75rem;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--text-tertiary);
+}
+
+/* ===== Full-width Image ===== */
+.full-image {
+  width: 100%;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  background: var(--bg-warm);
+}
+
+.full-image img {
+  width: 100%;
+  display: block;
+}
+
+/* ===== Pseudo Color Grid ===== */
+.pseudo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+/* ===== Footer ===== */
+.footer {
+  padding: clamp(4rem, 8vw, 8rem) 0;
+  text-align: center;
+  border-top: 1px solid var(--border);
+}
+
+.footer h2 {
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+}
+
+.footer p {
+  color: var(--text-tertiary);
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+}
+
+/* ===== Animations ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity var(--transition-slow), transform var(--transition-slow);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ===== Lightbox ===== */
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0,0,0,0.92);
+  backdrop-filter: blur(12px);
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-out;
+}
+
+.lightbox.open {
+  display: flex;
+}
+
+.lightbox img {
+  max-width: 92vw;
+  max-height: 92vh;
+  object-fit: contain;
+  border-radius: 2px;
+  cursor: default;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 50%;
+  background: none;
+  color: #fff;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.lightbox-close:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(255,255,255,0.4);
+}
+
+/* ===== Divider ===== */
+.divider {
+  width: 100%;
+  height: 1px;
+  background: var(--border);
+  margin: 2rem 0;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1024px) {
+  .gallery { gap: 1.25rem; }
+  .gallery-item.col-4 { grid-column: span 6; }
+  .gallery-item.col-8 { grid-column: span 12; }
+  .split { grid-template-columns: 1fr; gap: 2rem; }
+  .pseudo-grid { grid-template-columns: 1fr; }
+  .section-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .section-number { font-size: 4rem; }
+}
+
+@media (max-width: 640px) {
+  .gallery-item.col-4,
+  .gallery-item.col-6 { grid-column: span 12; }
+  .gallery { gap: 1rem; }
+  .hero-meta { flex-direction: column; gap: 1rem; }
+  .nav-links { display: none; }
+  .mode-tabs { gap: 0.35rem; }
+  .mode-tab { padding: 0.45rem 1rem; font-size: 0.7rem; }
+  .section { padding: 4rem 0; }
+}
+
+/* ===== Selection ===== */
+::selection {
+  background: rgba(0,0,0,0.08);
+  color: var(--text);
+}
+
+[data-theme="dark"] ::selection {
+  background: rgba(255,255,255,0.12);
+}
+</style>
+</head>
+<body>
+
+<!-- ===== Navigation ===== -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">Portfolio</a>
+    <ul class="nav-links">
+      <li><a href="#drawings" data-section="drawings">布灯图纸</a></li>
+      <li><a href="#renderings" data-section="renderings">效果图</a></li>
+      <li><a href="#design" data-section="design">设计思路</a></li>
+      <li><a href="#analysis" data-section="analysis">照明分析</a></li>
+      <li><a href="#evo" data-section="evo">EVO模式</a></li>
+    </ul>
+    <button class="theme-toggle" id="themeToggle" aria-label="切换主题">◐</button>
+  </div>
+</nav>
+
+<!-- ===== Hero ===== -->
+<section class="hero" id="hero">
+  <div class="container hero-inner">
+    <span class="hero-tag reveal">Lighting Design Portfolio</span>
+    <h1 class="reveal reveal-delay-1">照明设计<br>作品集</h1>
+    <p class="hero-subtitle reveal reveal-delay-2">
+      以光影为笔触，在空间中书写居住的诗意。围绕通透、层次、温暖三个核心维度，
+      构建理性与感性交织的照明体验。
+    </p>
+  </div>
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ===== Section 01: 产品布灯图纸 ===== -->
+<section class="section" id="drawings">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-number">01</div>
+      <div class="section-header-content">
+        <span class="section-label">Layout &amp; Planning</span>
+        <h3>产品布灯图纸</h3>
+        <p>精确的灯光布局规划，确保每一个光源都在最佳位置发挥其功能与美学价值。</p>
+      </div>
+    </div>
+
+    <div class="gallery reveal reveal-delay-1">
+      <div class="gallery-item col-4">
+        <div class="image-card portrait" data-lightbox>
+          <img src="images/slide07_img01.jpg" alt="灯光布局图" loading="lazy">
+          <div class="image-card-overlay">灯光布局图</div>
+        </div>
+        <div class="gallery-caption"><strong>灯光布局总览</strong>整体空间灯光点位规划</div>
+      </div>
+      <div class="gallery-item col-4">
+        <div class="image-card portrait" data-lightbox>
+          <img src="images/slide07_img02.jpg" alt="节点图" loading="lazy">
+          <div class="image-card-overlay">节点图</div>
+        </div>
+        <div class="gallery-caption"><strong>节点详图</strong>关键连接部位的灯光细节</div>
+      </div>
+      <div class="gallery-item col-4">
+        <div class="image-card portrait" data-lightbox>
+          <img src="images/slide07_img03.jpg" alt="Diagonal Picture" loading="lazy">
+          <div class="image-card-overlay">Diagonal Picture</div>
+        </div>
+        <div class="gallery-caption"><strong>对角视图</strong>多角度交叉验证灯光分布</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Section 02: 灯光效果图 ===== -->
+<section class="section" id="renderings" style="background: var(--bg-warm);">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-number">02</div>
+      <div class="section-header-content">
+        <span class="section-label">Lighting Renderings</span>
+        <h3>灯光效果图</h3>
+        <p>四种模式切换，在同一空间中演绎不同的生活场景与情绪氛围。</p>
+      </div>
+    </div>
+
+    <!-- Mode Tabs -->
+    <div class="mode-tabs reveal" id="modeTabs">
+      <button class="mode-tab active" data-mode="reading">阅读模式</button>
+      <button class="mode-tab" data-mode="warm">温馨模式</button>
+      <button class="mode-tab" data-mode="late-night">深夜模式</button>
+      <button class="mode-tab" data-mode="sleep">睡眠模式</button>
+    </div>
+
+    <!-- Bedroom -->
+    <div class="reveal reveal-delay-1" style="margin-bottom: 6rem;">
+      <div class="section-label" style="margin-bottom:1.5rem;">— 卧 室 —</div>
+      <div class="gallery">
+        <div class="gallery-item col-6">
+          <div class="image-card landscape" data-lightbox>
+            <img src="images/slide08_img04.jpg" alt="卧室效果图" loading="lazy">
+            <div class="image-card-overlay">卧室 · 效果图</div>
+          </div>
+          <div class="gallery-caption"><strong>卧室全景</strong>私密放松的睡眠空间照明</div>
+        </div>
+        <div class="gallery-item col-6">
+          <div class="image-card landscape" data-lightbox>
+            <img src="images/slide09_img05.jpg" alt="卧室温馨模式" loading="lazy">
+            <div class="image-card-overlay">卧室 · 温馨模式</div>
+          </div>
+          <div class="gallery-caption"><strong>温馨模式</strong>2700K暖光营造舒适的入睡氛围</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Living Room -->
+    <div class="reveal reveal-delay-1" style="margin-bottom: 6rem;">
+      <div class="section-label" style="margin-bottom:1.5rem;">— 客 厅 —</div>
+      <div class="gallery">
+        <div class="gallery-item col-12">
+          <div class="image-card landscape" data-lightbox>
+            <img src="images/slide11_img07.jpg" alt="客厅照明" loading="lazy">
+            <div class="image-card-overlay">客厅 · 照明效果</div>
+          </div>
+          <div class="gallery-caption"><strong>客厅照明</strong>开阔通透的主要活动空间，多重光源构建丰富层次</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Media Room -->
+    <div class="reveal reveal-delay-1" style="margin-bottom: 4rem;">
+      <div class="section-label" style="margin-bottom:1.5rem;">— 影音室 —</div>
+      <div class="gallery">
+        <div class="gallery-item col-6">
+          <div class="image-card landscape" data-lightbox>
+            <img src="images/slide11_img08.jpg" alt="影音室效果图" loading="lazy">
+            <div class="image-card-overlay">影音室 · 效果图</div>
+          </div>
+          <div class="gallery-caption"><strong>影音室</strong>沉浸式视听空间的精准控光</div>
+        </div>
+        <div class="gallery-item col-6">
+          <div class="image-card landscape" data-lightbox>
+            <img src="images/slide12_img09.jpg" alt="影音室氛围" loading="lazy">
+            <div class="image-card-overlay">影音室 · 氛围</div>
+          </div>
+          <div class="gallery-caption"><strong>影音氛围</strong>层次丰富的娱乐空间光环境</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Detail Views -->
+    <div class="reveal reveal-delay-2">
+      <div class="section-label" style="margin-bottom:1.5rem;">— 空间细部 —</div>
+      <div class="gallery">
+        <div class="gallery-item col-6">
+          <div class="image-card landscape" data-lightbox>
+            <img src="images/slide13_img11.jpg" alt="空间细部一" loading="lazy">
+            <div class="image-card-overlay">空间 · 细部一</div>
+          </div>
+          <div class="gallery-caption"><strong>材质与光影</strong>光在石材与木材表面的细腻表现</div>
+        </div>
+        <div class="gallery-item col-6">
+          <div class="image-card landscape" data-lightbox>
+            <img src="images/slide13_img12.jpg" alt="空间细部二" loading="lazy">
+            <div class="image-card-overlay">空间 · 细部二</div>
+          </div>
+          <div class="gallery-caption"><strong>2700K暖光</strong>低色温光源赋予空间温润质感</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Section 03: 设计思路分析 ===== -->
+<section class="section" id="design">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-number">03</div>
+      <div class="section-header-content">
+        <span class="section-label">Design Philosophy</span>
+        <h3>设计思路分析</h3>
+        <p>以"通透、宽敞、层次"为主线，为不同功能空间量身定制照明方案。</p>
+      </div>
+    </div>
+
+    <!-- 客厅 -->
+    <div class="reveal reveal-delay-1" style="margin-bottom: 8rem;">
+      <div class="split">
+        <div class="split-text">
+          <span class="tag">Living Room</span>
+          <h3>客厅 · 通透与宽敞</h3>
+          <p>客厅照明以"通透宽敞、层次丰富"为主题，采用基础照明与局部补光相结合的方式，暖白光（2700K）为基调，营造舒适、温馨的生活氛围。</p>
+          <ul>
+            <li>基础照明 + 局部补光，暖白光为主（2700K）</li>
+            <li>重点照明提供均匀亮度分布</li>
+            <li>辅助灯带嵌入墙面，营造"见光不见灯"的氛围</li>
+            <li>支持多种场景切换，满足不同生活需求</li>
+          </ul>
+        </div>
+        <div class="image-card landscape" data-lightbox>
+          <img src="images/slide15_img13.jpg" alt="客厅设计思路" loading="lazy">
+          <div class="image-card-overlay">客厅 · 照明分析</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 主卧 -->
+    <div class="reveal reveal-delay-1">
+      <div class="split" style="direction: rtl;">
+        <div class="split-text" style="direction: ltr;">
+          <span class="tag">Master Bedroom</span>
+          <h3>主卧 · 舒适与私密</h3>
+          <p>主卧照明注重舒适性和私密放松感，采用漫反射照明与局部重点照明相结合的方案。2700K暖色调贯穿始终，床头壁灯提供睡前阅读照明，梳妆台采用定向补光确保面部光线均匀柔和。</p>
+          <ul>
+            <li>漫反射照明 + 局部重点照明</li>
+            <li>2700K暖色光源避免对睡眠的干扰</li>
+            <li>床头壁灯：适合睡前阅读等低强度活动</li>
+            <li>梳妆台定向补光：避免面部阴影，光线柔和</li>
+          </ul>
+        </div>
+        <div class="image-card landscape" data-lightbox style="direction: ltr;">
+          <img src="images/slide10_img06.jpg" alt="主卧照明分析" loading="lazy">
+          <div class="image-card-overlay">主卧 · 照明分析</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Section 04: 照明设计分析 ===== -->
+<section class="section" id="analysis" style="background: var(--bg-warm);">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-number">04</div>
+      <div class="section-header-content">
+        <span class="section-label">Lighting Analysis</span>
+        <h3>照明设计分析</h3>
+        <p>从空间层次与功能照明两个维度，深度解析照明设计的逻辑与方法。</p>
+      </div>
+    </div>
+
+    <!-- 空间层次感 -->
+    <div class="reveal reveal-delay-1" style="margin-bottom: 8rem;">
+      <div class="split">
+        <div>
+          <span class="tag">Spatial Depth</span>
+          <div class="text-block" style="padding-top: 1rem;">
+            <h3>空间层次感</h3>
+            <p>在客厅、卧室等主要居住空间中，着重强调空间层次的丰富度。通过基础照明和局部照明的结合，营造出从明亮到柔和的多重光影效果。</p>
+            <p>暖白光作为主要光源，为空间提供了均衡且柔和的基底照明，2700K的色温赋予空间温暖的感受。通过对不同光源的精细调配，有效平衡了功能性与审美性，使空间在满足日常使用的同时，传递出温馨、放松的情绪氛围。</p>
+          </div>
+        </div>
+        <div class="image-card landscape" data-lightbox>
+          <img src="images/slide18_img14.jpg" alt="空间层次感" loading="lazy">
+          <div class="image-card-overlay">空间层次感 · 光影效果</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 功能照明 -->
+    <div class="reveal reveal-delay-1">
+      <div class="split" style="direction: rtl;">
+        <div style="direction: ltr;">
+          <span class="tag">Functional Lighting</span>
+          <div class="text-block" style="padding-top: 1rem;">
+            <h3>功能照明</h3>
+            <p>照明设计的核心在于对每个空间功能的精准响应。在主卧照明中，采用漫反射照明方案，避免强烈光源对眼睛的刺激，保障睡眠环境的舒适性。</p>
+            <p>床头壁灯以定向漫射为特点，适合睡前阅读等活动。梳妆台区域采用定向补光提供镜前照明，确保面部无死角，避免光线过于集中造成眩目。</p>
+          </div>
+        </div>
+        <div class="image-card landscape" data-lightbox style="direction: ltr;">
+          <img src="images/slide11_img08.jpg" alt="功能照明" loading="lazy">
+          <div class="image-card-overlay">功能照明 · 精准设计</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Section 05: EVO照明设计模式 ===== -->
+<section class="section" id="evo">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-number">05</div>
+      <div class="section-header-content">
+        <span class="section-label">EVO Lighting Modes</span>
+        <h3>EVO 照明设计模式</h3>
+        <p>智能照明系统支持多场景模式切换，通过色温与亮度的精细调控，影响人的生理节律与情绪感知。</p>
+      </div>
+    </div>
+
+    <!-- Warm Mode -->
+    <div class="reveal reveal-delay-1" style="margin-bottom: 6rem;">
+      <div class="split">
+        <div class="split-text">
+          <span class="tag">Warm Mode</span>
+          <h3>温馨模式</h3>
+          <p>基于现代生活方式的需求，引入智能照明系统。通过智能调光系统，根据不同时段、活动类型和个人偏好自动调节亮度和色温，进一步提高空间的可用性和舒适度。</p>
+        </div>
+        <div class="pseudo-grid" style="grid-template-columns: repeat(2, 1fr);">
+          <div>
+            <div class="image-card landscape" data-lightbox>
+              <img src="images/slide21_img15.jpg" alt="温馨模式伪色图" loading="lazy">
+            </div>
+            <div class="gallery-caption"><strong>伪色图 · 一</strong>照度分布可视化</div>
+          </div>
+          <div>
+            <div class="image-card landscape" data-lightbox>
+              <img src="images/slide21_img16.jpg" alt="温馨模式伪色图2" loading="lazy">
+            </div>
+            <div class="gallery-caption"><strong>伪色图 · 二</strong>光线均匀度分析</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bright Mode -->
+    <div class="reveal reveal-delay-1" style="margin-bottom: 6rem;">
+      <div class="split" style="direction: rtl;">
+        <div class="split-text" style="direction: ltr;">
+          <span class="tag">Bright Mode</span>
+          <h3>明亮模式</h3>
+          <p>明亮模式下整体照度提升至最高，高色温冷白光为主（4000K–5000K），模拟自然日光环境，适合工作、清洁、会客等需要高清晰度和专注力的场景。</p>
+        </div>
+        <div class="image-card landscape" data-lightbox style="direction: ltr;">
+          <img src="images/slide22_img17.jpg" alt="明亮模式" loading="lazy">
+          <div class="image-card-overlay">明亮模式</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sleep Mode -->
+    <div class="reveal reveal-delay-1">
+      <div class="split" style="direction: rtl;">
+        <div class="split-text" style="direction: ltr;">
+          <span class="tag">Sleep Mode</span>
+          <h3>睡眠模式</h3>
+          <p>照明设计不仅关注空间的功能性，更关注通过光的变化回应居住者的情绪反应。从明亮到温馨再到睡眠的渐进过渡，通过色温和亮度的调节，有效影响人的生理节律与情绪感受，营造真正贴合生活节奏的光环境。</p>
+        </div>
+        <div class="image-card landscape" data-lightbox style="direction: ltr;">
+          <img src="images/sleep_mode.jpg" alt="睡眠模式" loading="lazy">
+          <div class="image-card-overlay">睡眠模式</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer class="footer" id="footer">
+  <div class="container">
+    <h2 class="reveal">Thanks</h2>
+    <p class="reveal reveal-delay-1">照明设计作品集 &nbsp;·&nbsp; 感谢观看</p>
+    <p class="reveal reveal-delay-2" style="margin-top:2rem; font-size:0.7rem; color:var(--text-tertiary)">以光为笔，书写空间 &nbsp;✦</p>
+  </div>
+</footer>
+
+<!-- ===== Lightbox ===== -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose">✕</button>
+  <img src="" alt="" id="lightboxImg">
+</div>
+
+<script>
+// ===== Theme Toggle =====
+const themeToggle = document.getElementById('themeToggle');
+const html = document.documentElement;
+
+const savedTheme = localStorage.getItem('theme') || 'light';
+html.setAttribute('data-theme', savedTheme);
+updateToggleIcon(savedTheme);
+
+themeToggle.addEventListener('click', () => {
+  const current = html.getAttribute('data-theme');
+  const next = current === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  localStorage.setItem('theme', next);
+  updateToggleIcon(next);
+});
+
+function updateToggleIcon(theme) {
+  themeToggle.textContent = theme === 'dark' ? '◑' : '◐';
+}
+
+// ===== Nav Scroll Effect =====
+const nav = document.getElementById('nav');
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+
+  // Active section tracking
+  let current = '';
+  sections.forEach(section => {
+    const top = section.offsetTop - 120;
+    if (window.scrollY >= top) current = section.getAttribute('id');
+  });
+  navLinks.forEach(link => {
+    link.classList.toggle('active', link.getAttribute('data-section') === current);
+  });
+});
+
+// ===== Reveal on Scroll =====
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+reveals.forEach(el => observer.observe(el));
+
+// ===== Lightbox =====
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+const lightboxClose = document.getElementById('lightboxClose');
+
+document.querySelectorAll('[data-lightbox]').forEach(card => {
+  card.addEventListener('click', (e) => {
+    const img = card.querySelector('img');
+    if (img) {
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+  });
+});
+
+function closeLightbox() {
+  lightbox.classList.remove('open');
+  document.body.style.overflow = '';
+  setTimeout(() => { lightboxImg.src = ''; }, 300);
+}
+
+lightboxClose.addEventListener('click', (e) => { e.stopPropagation(); closeLightbox(); });
+lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
+// ===== Mode Tabs (visual only - could filter images in future) =====
+document.querySelectorAll('.mode-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    // Subtle page effect: could be enhanced with image filtering
+  });
+});
+</script>
+</body>
+</html>
